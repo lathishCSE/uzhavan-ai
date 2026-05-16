@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>உழவன் AI — Smart Crop Recommendation for Tamil Nadu Farmers</title>
+  <meta name="description" content="ML-powered crop recommendation system with 99.5% accuracy. Enter your soil and climate data to get the best crop recommendations for Tamil Nadu." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">🌾</div>
+    <div class="nav-brand-text">
+      <span class="nav-title">Uzhavan AI</span>
+      <span class="nav-sub tamil">உழவன் செயற்கை நுண்ணறிவு</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#features"  class="nav-link">Features</a>
+    <a href="#predict"   class="nav-link">Predict</a>
+    <a href="#how"       class="nav-link">How It Works</a>
+    <a href="#crops"     class="nav-link">Crops</a>
+    <a href="#predict"   class="nav-cta">Try Free →</a>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🏆 99.55% Model Accuracy · RandomForest ML</div>
+      <h1 class="hero-title">
+        Smart Farming
+        <span class="hero-title-accent">Starts Here</span>
+        <span class="hero-title-tamil">உழவன் AI</span>
+      </h1>
+      <p class="hero-desc">
+        Enter your soil composition and climate data. Our machine learning model — trained on 2,200 samples across 22 crops — recommends the most profitable crop for your field in seconds.
+      </p>
+      <div class="hero-actions">
+        <a href="#predict" class="btn-primary">🔍 Analyze My Soil</a>
+        <a href="#how"     class="btn-secondary">How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">22</div>
+          <div class="stat-label">Crop Varieties</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">99.5%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">&lt;100ms</div>
+          <div class="stat-label">Response Time</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">Free</div>
+          <div class="stat-label">Forever</div>
+        </div>
+      </div>
+      <div id="apiBadge" style="margin-top:20px;font-size:0.82rem;color:var(--soil-light);">
+        Checking API status…
+      </div>
+    </div>
+
+    <!-- Hero Visual Card -->
+    <div class="hero-visual">
+      <div class="hero-card-float top-left">
+        <div class="float-label">Model Accuracy</div>
+        <div class="float-val">99.55% ✅</div>
+      </div>
+      <div class="hero-card-main">
+        <div class="hero-card-title">Sample Prediction Result</div>
+        <div class="hero-crop-result">
+          <div class="hero-crop-icon">🌾</div>
+          <div>
+            <div class="hero-crop-name">Rice</div>
+            <div class="hero-crop-tamil tamil">நெல்</div>
+            <div class="hero-crop-conf">93.5% confidence · High profitability</div>
+          </div>
+        </div>
+        <div class="hero-mini-stats">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Soil pH</div>
+            <div class="mini-stat-val">6.5 (Neutral)</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Duration</div>
+            <div class="mini-stat-val">110–130 days</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Profit Score</div>
+            <div class="mini-stat-val">72 / 100</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Season</div>
+            <div class="mini-stat-val">Kharif</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card-float bot-right">
+        <div class="float-label">Crops Analyzed</div>
+        <div class="float-val">2,200 samples</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats Band ───────────────────────────────────────────────────────────── -->
+<div class="stats-band">
+  <div class="container">
+    <div class="stats-inner">
+      <div>
+        <div class="band-stat-num">22</div>
+        <div class="band-stat-label">Supported Crop Varieties</div>
+      </div>
+      <div>
+        <div class="band-stat-num">200</div>
+        <div class="band-stat-label">Decision Trees in Model</div>
+      </div>
+      <div>
+        <div class="band-stat-num">7</div>
+        <div class="band-stat-label">Soil & Climate Features</div>
+      </div>
+      <div>
+        <div class="band-stat-num">99.5%</div>
+        <div class="band-stat-label">Cross-Validation Accuracy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Features ─────────────────────────────────────────────────────────────── -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Why Uzhavan AI</div>
+      <h2 class="section-title">Built for Tamil Nadu Farmers</h2>
+      <p class="section-desc">Science-backed, localized crop intelligence that fits in your pocket.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-title">RandomForest ML Model</div>
+        <div class="feature-desc">200-tree ensemble trained on 2,200 real-world soil samples. Achieves 99.55% test accuracy with cross-validation stability across all 22 crop classes.</div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Profit Score (0–100)</div>
+        <div class="feature-desc">Every recommendation includes a normalized profitability score based on real yield data, market prices (₹/t), and production costs per hectare.</div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🌡️</div>
+        <div class="feature-title">Climate Advisory</div>
+        <div class="feature-desc">Instant soil pH warnings, irrigation suggestions for low rainfall zones, and temperature-based mulching guidance — all without any manual lookup.</div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-title">Top-3 Alternatives</div>
+        <div class="feature-desc">See the three best-fit crops ranked by ML confidence probability, so you always have viable alternatives if the top pick doesn't suit your situation.</div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🗣️</div>
+        <div class="feature-title">Tamil Language Support</div>
+        <div class="feature-desc">Every crop name is shown in Tamil script alongside the English name, making the tool accessible to farmers across all literacy levels in Tamil Nadu.</div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Under 100ms Response</div>
+        <div class="feature-desc">The Flask REST API returns a full prediction with top-3 rankings, profit scores, and advisory messages in well under 100 milliseconds per request.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Crops Ticker ──────────────────────────────────────────────────────────── -->
+<div class="crops-ticker">
+  <div class="crops-track" id="cropsTrack">
+    <!-- JS fills duplicated rows for infinite scroll -->
+    <div class="crop-chip"><span class="crop-chip-icon">🌾</span><span class="crop-chip-name">Rice</span><span class="crop-chip-tamil tamil">நெல்</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🌽</span><span class="crop-chip-name">Maize</span><span class="crop-chip-tamil tamil">மக்காச்சோளம்</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🫘</span><span class="crop-chip-name">Chickpea</span><span class="crop-chip-tamil tamil">கொண்டைக்கடலை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🍌</span><span class="crop-chip-name">Banana</span><span class="crop-chip-tamil tamil">வாழை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🥭</span><span class="crop-chip-name">Mango</span><span class="crop-chip-tamil tamil">மாம்பழம்</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🍇</span><span class="crop-chip-name">Grapes</span><span class="crop-chip-tamil tamil">திராட்சை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">☕</span><span class="crop-chip-name">Coffee</span><span class="crop-chip-tamil tamil">காபி</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">☁️</span><span class="crop-chip-name">Cotton</span><span class="crop-chip-tamil tamil">பருத்தி</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🥥</span><span class="crop-chip-name">Coconut</span><span class="crop-chip-tamil tamil">தென்னை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🍉</span><span class="crop-chip-name">Watermelon</span><span class="crop-chip-tamil tamil">தர்பூசணி</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🍎</span><span class="crop-chip-name">Pomegranate</span><span class="crop-chip-tamil tamil">மாதுளை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🌿</span><span class="crop-chip-name">Jute</span><span class="crop-chip-tamil tamil">சணல்</span></div>
+    <!-- Duplicate for infinite loop -->
+    <div class="crop-chip"><span class="crop-chip-icon">🌾</span><span class="crop-chip-name">Rice</span><span class="crop-chip-tamil tamil">நெல்</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🌽</span><span class="crop-chip-name">Maize</span><span class="crop-chip-tamil tamil">மக்காச்சோளம்</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🫘</span><span class="crop-chip-name">Chickpea</span><span class="crop-chip-tamil tamil">கொண்டைக்கடலை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🍌</span><span class="crop-chip-name">Banana</span><span class="crop-chip-tamil tamil">வாழை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🥭</span><span class="crop-chip-name">Mango</span><span class="crop-chip-tamil tamil">மாம்பழம்</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🍇</span><span class="crop-chip-name">Grapes</span><span class="crop-chip-tamil tamil">திராட்சை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">☕</span><span class="crop-chip-name">Coffee</span><span class="crop-chip-tamil tamil">காபி</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">☁️</span><span class="crop-chip-name">Cotton</span><span class="crop-chip-tamil tamil">பருத்தி</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🥥</span><span class="crop-chip-name">Coconut</span><span class="crop-chip-tamil tamil">தென்னை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🍉</span><span class="crop-chip-name">Watermelon</span><span class="crop-chip-tamil tamil">தர்பூசணி</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🍎</span><span class="crop-chip-name">Pomegranate</span><span class="crop-chip-tamil tamil">மாதுளை</span></div>
+    <div class="crop-chip"><span class="crop-chip-icon">🌿</span><span class="crop-chip-name">Jute</span><span class="crop-chip-tamil tamil">சணல்</span></div>
+  </div>
+</div>
+
+<!-- ── Predictor ─────────────────────────────────────────────────────────────── -->
+<section class="predictor" id="predict">
+  <div class="container predictor-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">ML-Powered Analysis</div>
+      <h2 class="section-title">Analyze Your Soil</h2>
+      <p class="section-desc">Enter 7 parameters — our model returns the best crop, top-3 alternatives, profit score, and climate advisory instantly.</p>
+    </div>
+
+    <div class="predictor-layout">
+      <!-- Input Form -->
+      <div class="form-panel reveal">
+        <div class="form-panel-title">Soil & Climate Inputs</div>
+        <div class="form-panel-sub">All values must be numeric. Use the sample button to try an example.</div>
+
+        <div class="form-grid">
+          <!-- N -->
+          <div class="form-group">
+            <label class="form-label" for="N">Nitrogen (N) <span>kg/ha</span></label>
+            <input class="form-input" type="number" id="N" placeholder="0–140" min="0" max="140" step="1" />
+          </div>
+          <!-- P -->
+          <div class="form-group">
+            <label class="form-label" for="P">Phosphorus (P) <span>kg/ha</span></label>
+            <input class="form-input" type="number" id="P" placeholder="5–145" min="5" max="145" step="1" />
+          </div>
+          <!-- K -->
+          <div class="form-group">
+            <label class="form-label" for="K">Potassium (K) <span>kg/ha</span></label>
+            <input class="form-input" type="number" id="K" placeholder="5–205" min="5" max="205" step="1" />
+          </div>
+          <!-- pH -->
+          <div class="form-group">
+            <label class="form-label" for="ph">Soil pH <span>3.5–9.5</span></label>
+            <input class="form-input" type="number" id="ph" placeholder="6.5" min="3.5" max="9.5" step="0.1" />
+          </div>
+          <!-- Temperature -->
+          <div class="form-group">
+            <label class="form-label" for="temperature">Temperature <span>°C</span></label>
+            <div class="form-range-row">
+              <input class="form-range" type="range" min="8" max="44" value="25" step="0.5" data-target="temperature" />
+              <span class="range-val">25</span>
+            </div>
+            <input class="form-input" type="number" id="temperature" placeholder="25" min="8" max="44" step="0.5" />
+          </div>
+          <!-- Humidity -->
+          <div class="form-group">
+            <label class="form-label" for="humidity">Humidity <span>%</span></label>
+            <div class="form-range-row">
+              <input class="form-range" type="range" min="14" max="100" value="70" step="1" data-target="humidity" />
+              <span class="range-val">70</span>
+            </div>
+            <input class="form-input" type="number" id="humidity" placeholder="70" min="14" max="100" step="1" />
+          </div>
+          <!-- Rainfall -->
+          <div class="form-group full">
+            <label class="form-label" for="rainfall">Annual Rainfall <span>mm</span></label>
+            <div class="form-range-row">
+              <input class="form-range" type="range" min="20" max="300" value="100" step="5" data-target="rainfall" />
+              <span class="range-val">100</span>
+            </div>
+            <input class="form-input" type="number" id="rainfall" placeholder="100" min="20" max="300" step="1" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <button class="btn-predict" id="predictBtn" onclick="predict()" style="flex:1;">
+            🔍 Analyze &amp; Recommend
+          </button>
+          <button onclick="fillSample()" style="
+            background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15);
+            color:rgba(255,255,255,0.7); padding:0 20px; border-radius:10px;
+            cursor:pointer; font-family:var(--font-body); font-size:0.85rem;
+            transition:0.2s; white-space:nowrap;
+          " onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+            📊 Sample
+          </button>
+          <button onclick="resetForm()" style="
+            background:transparent; border:1px solid rgba(255,255,255,0.15);
+            color:rgba(255,255,255,0.5); padding:0 16px; border-radius:10px;
+            cursor:pointer; font-family:var(--font-body); font-size:0.85rem;
+            transition:0.2s;
+          " onmouseover="this.style.borderColor='rgba(200,75,42,0.5)';this.style.color='rgba(200,75,42,0.8)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.15)';this.style.color='rgba(255,255,255,0.5)'">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="results-panel reveal" id="resultsPanel">
+        <div class="result-placeholder">
+          <div class="result-placeholder-icon">🌾</div>
+          <div class="result-placeholder-text">Fill in your soil &amp; climate data,<br>then click Analyze</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ──────────────────────────────────────────────────────────── -->
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">The Process</div>
+      <h2 class="section-title">How Uzhavan AI Works</h2>
+      <p class="section-desc">From soil test to field-ready recommendation in 4 simple steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-icon">🧪</div>
+        <div class="step-title">Test Your Soil</div>
+        <div class="step-desc">Get N, P, K, and pH values from your nearest Soil Testing Lab or Krishi Vigyan Kendra.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">Enter Parameters</div>
+        <div class="step-desc">Input 7 values: Nitrogen, Phosphorus, Potassium, pH, temperature, humidity, and rainfall.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-icon">🧠</div>
+        <div class="step-title">ML Prediction</div>
+        <div class="step-desc">Our 200-tree RandomForest model scores all 22 crops and returns confidence-ranked predictions in milliseconds.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-icon">🌱</div>
+        <div class="step-title">Plan &amp; Plant</div>
+        <div class="step-desc">Use the profit score, duration, and soil advisory to choose the crop that maximizes your yield and income.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Crops Showcase ─────────────────────────────────────────────────────────── -->
+<section class="section" id="crops">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">22 Supported Crops</div>
+      <h2 class="section-title">From Paddy to Coffee</h2>
+      <p class="section-desc">Cereals, pulses, fruits, and commercial crops — all covered by a single unified model.</p>
+    </div>
+
+    <div class="features-grid reveal">
+      <!-- Category Cards -->
+      <div class="feature-card">
+        <div class="feature-icon">🌾</div>
+        <div class="feature-title">Cereals</div>
+        <div class="feature-desc">Rice (நெல்), Maize (மக்காச்சோளம்) — high-volume staple crops suited to clay-loam and alluvial soils.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🫘</div>
+        <div class="feature-title">Pulses</div>
+        <div class="feature-desc">Chickpea, Kidney Beans, Pigeon Peas, Mung Bean, Black Gram, Lentil, Moth Beans — nitrogen-fixing legumes.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🍎</div>
+        <div class="feature-title">Fruits</div>
+        <div class="feature-desc">Mango, Banana, Grapes, Pomegranate, Watermelon, Muskmelon, Apple, Orange, Papaya — high-value horticultural crops.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🥥</div>
+        <div class="feature-title">Plantation</div>
+        <div class="feature-desc">Coconut (தென்னை) and Coffee (காபி) — perennial crops with long-term high revenue potential.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">☁️</div>
+        <div class="feature-title">Commercial</div>
+        <div class="feature-desc">Cotton (பருத்தி) and Jute (சணல்) — fibre crops with strong market demand and established MSP support.</div>
+      </div>
+      <div class="feature-card" style="background:linear-gradient(135deg,rgba(45,80,22,0.06),rgba(122,182,72,0.08));">
+        <div class="feature-icon">📈</div>
+        <div class="feature-title">Profit Formula</div>
+        <div class="feature-desc" style="font-family:monospace;font-size:0.82rem;line-height:1.8;">
+          raw = yield(t/ha) × price(₹/t) − cost(₹/ha)<br>
+          score = (raw − min) / (max − min) × 100
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-text">Uzhavan AI</div>
+        <div class="footer-tagline tamil">உழவனே உலகத்தின் அரசன்</div>
+        <div class="footer-desc">ML-powered crop intelligence for Tamil Nadu farmers. Built with RandomForest, Flask, and a deep respect for the hands that feed us.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#predict">Predict</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#crops">Crops</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Technical</div>
+        <ul class="footer-links">
+          <li><a href="#">API Docs (POST /predict)</a></li>
+          <li><a href="#">Model: RandomForest</a></li>
+          <li><a href="#">Dataset: 2,200 samples</a></li>
+          <li><a href="#">Accuracy: 99.55%</a></li>
+          <li><a href="#">Open Source</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Uzhavan AI · Tamil Nadu, India</div>
+      <div class="footer-love">Made with <span>♥</span> for Tamil Nadu Farmers</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ─────────────────────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
